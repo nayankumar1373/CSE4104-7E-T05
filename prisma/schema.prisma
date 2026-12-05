@@ -1,4 +1,6 @@
-// Initial draft schema for EduNexa AI. Will evolve during development.
+// Initial draft schema for EduNexa AI (Week 04 planning).
+// NOTE (Week 06): the implemented database is database/schema.sql (PostgreSQL, 18 tables).
+// This Prisma file is kept only as the original draft and is not used by the backend.
 
 generator client {
   provider        = "prisma-client-js"
