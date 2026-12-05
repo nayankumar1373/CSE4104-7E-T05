@@ -1,4 +1,4 @@
-# Project Plan: EduNexa AI (updated in Week 05)
+# Project Plan: EduNexa AI (updated in Week 06)
 
 Team: CSE4104-7E-T05 | Section 7E | Full details: `documentation/CSE4104-7E-T05_DevelopmentPlan.pdf`
 
@@ -13,7 +13,7 @@ Team: CSE4104-7E-T05 | Section 7E | Full details: `documentation/CSE4104-7E-T05_
 | Week | Focus | Milestone |
 |---|---|---|
 | 05 | UI/UX design and planning | Design approved (this submission) |
-| 06 | Backend foundation: scaffold, CI, Supabase, Prisma, auth, usage limiter; UI shell and public pages | Register, log in, empty dashboard |
+| 06 | Backend and database: PostgreSQL schema (18 tables), auth with roles, core APIs, usage limiter, tests, Postman collection | Register, log in, CRUD APIs working (done) |
 | 07 | Frontend core (dashboard, documents, profile, theme); PDF upload, parsing, chunking, embeddings | PDF reaches status Ready |
 | 08 | AI integration: AI Gateway, RAG, Chat with PDF, Chat with YouTube, Flashcards | Cited answers; flashcards generated |
 | 09 | Feature completion: Quiz, Notes, Tutor, Instant Answers, Project Assistant, progress, plans, payment sandbox, admin | All SRS modules usable |
