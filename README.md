@@ -14,7 +14,7 @@ EduNexa AI is an AI-based web platform where university students turn their own 
 
 | Week | Focus |
 |------|-------|
-| 06 | Backend foundation (scaffold, Supabase, Prisma, auth), UI shell |
+| 06 | Backend and database implementation: PostgreSQL schema, authentication, core APIs, tests (done) |
 | 07 | Frontend core, document upload and processing pipeline |
 | 08 | AI integration: AI Gateway, RAG, Chat with PDF / YouTube, Flashcards |
 | 09 | Feature completion: Quiz, Notes, Tutor, Answers, Projects, Plans, Admin |
@@ -64,9 +64,9 @@ Team Leader Email: nayanmayra7878@gmail.com
 | Layer | Technologies |
 |-------|--------------|
 | Frontend | Next.js (React), TypeScript, Tailwind CSS, shadcn/ui, Framer Motion, TanStack Query, Zustand, Recharts, next-themes |
-| Backend | Node.js with Next.js API routes, Prisma ORM |
+| Backend | Node.js 22 REST API (`pg`, `zod`, scrypt, JWT); Week 06 implementation in `backend/` |
 | Database | PostgreSQL on Supabase with pgvector |
-| Auth and Storage | Supabase Auth (email and Google), Supabase Storage |
+| Auth and Storage | Own email/password auth with JWT (Week 06); Google sign-in and Supabase Storage planned |
 | AI Integration | OpenAI API, Google Gemini API, LangChain, pdf-parse, youtube-transcript |
 | Payment (sandbox) | SSLCommerz or bKash sandbox |
 | Deployment | Vercel, Sentry, GitHub |
@@ -92,8 +92,21 @@ Team Leader Email: nayanmayra7878@gmail.com
 | Development Plan (Week 05) | [documentation/CSE4104-7E-T05_DevelopmentPlan.pdf](documentation/CSE4104-7E-T05_DevelopmentPlan.pdf) |
 | Architecture notes | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | Project plan and roadmap | [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md) |
+| Backend Progress Report (Week 06) | [documentation/CSE4104-7E-T05_BackendProgress.pdf](documentation/CSE4104-7E-T05_BackendProgress.pdf) |
+| Database Design (Week 06) | [documentation/CSE4104-7E-T05_DatabaseDesign.pdf](documentation/CSE4104-7E-T05_DatabaseDesign.pdf) |
+| API reference | [docs/API.md](docs/API.md) |
+| Postman collection | [postman/CSE4104-7E-T05_APICollection.json](postman/CSE4104-7E-T05_APICollection.json) |
 | Setup guide | [docs/SETUP.md](docs/SETUP.md) |
 | Contribution rules | [CONTRIBUTING.md](CONTRIBUTING.md) |
+
+## Quick Start (Backend)
+
+```bash
+cd backend && npm install
+cp .env.example .env          # set DATABASE_URL and JWT_SECRET
+npm run db:schema && npm run db:seed
+npm start                     # http://localhost:4000/api/health
+```
 
 ## UI Design (design/)
 
@@ -123,10 +136,11 @@ CSE4104-7E-T05/
 ├── CONTRIBUTING.md              branch, commit and pull request rules
 ├── .github/                     pull request template
 ├── frontend/                    Next.js pages, components and UI state (added during development)
-├── backend/                     service modules: AI Gateway, RAG, usage limiter, billing, admin
-├── database/                    pgvector SQL, RLS policies, seed data
+├── backend/                     Node.js REST API (src, tests, scripts)
+├── database/                    schema.sql, seed.sql, reset.sql, pgvector.sql, rls-policies.sql
+├── postman/                     API collection and environment
 ├── design/                      HTML prototype, screens, flow diagrams, design system
-├── documentation/               System Design, AI Workflow, UI Design, User Flow, Development Plan
+├── documentation/               System Design, AI Workflow, UI Design, User Flow, Development Plan, Backend Progress, Database Design
 ├── docs/
 │   ├── CSE4104-7E-T05_Proposal.pdf
 │   ├── CSE4104-7E-T05_TeamInfo.pdf
@@ -138,7 +152,7 @@ CSE4104-7E-T05/
 └── prisma/                      Prisma schema (database design)
 ```
 
-The `frontend`, `backend` and `database` folders contain README files that describe the planned structure; application source code is added from Week 06.
+The backend and database are implemented in Week 06 (see `backend/README.md` and `database/README.md`). The `frontend` folder is added from Week 07.
 
 ## Project Status
 
@@ -146,5 +160,6 @@ The `frontend`, `backend` and `database` folders contain README files that descr
 - [x] Software Requirements Specification (SRS) and initial diagrams
 - [x] System Design and Software Architecture
 - [x] UI/UX Design, User Flow and Development Planning (Week 05)
-- [ ] Development (Weeks 06 to 09)
+- [x] Backend and Database Implementation (Week 06)
+- [ ] Development (Weeks 07 to 09)
 - [ ] Testing and Deployment (Weeks 10 to 11)
