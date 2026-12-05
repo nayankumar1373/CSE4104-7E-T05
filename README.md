@@ -10,7 +10,7 @@
 
 EduNexa AI is an AI-based web platform where university students turn their own study material into flashcards, notes, quizzes and cited answers, and get structured help with their course projects.
 
-## Development Roadmap (Weeks 06 to 11)
+## Development Roadmap
 
 | Week | Focus |
 |------|-------|
