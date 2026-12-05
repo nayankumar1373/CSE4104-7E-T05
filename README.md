@@ -161,5 +161,5 @@ The backend and database are implemented in Week 06 (see `backend/README.md` and
 - [x] System Design and Software Architecture
 - [x] UI/UX Design, User Flow and Development Planning (Week 05)
 - [x] Backend and Database Implementation (Week 06)
-- [ ] Development (Weeks 07 to 09)
-- [ ] Testing and Deployment (Weeks 10 to 11)
+- [ ] Development
+- [ ] Testing and Deployment
