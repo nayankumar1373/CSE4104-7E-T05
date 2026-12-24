@@ -67,7 +67,7 @@ The test helper refuses to run unless the database name ends with `_test`, becau
 4. `requireRole('admin')` protects all `/api/admin/*` routes.
 5. Password reset uses a single-use token valid for 30 minutes. Only its SHA-256 hash is stored.
 
-## Error format
+## Error format >
 ```json
 { "error": { "code": "VALIDATION_ERROR", "message": "Invalid request data", "details": [...], "request_id": "..." } }
 ```
