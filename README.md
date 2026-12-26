@@ -1,2 +1,213 @@
-# CSE4104-7E-T05
-EduNexa Ai
+# EduNexa AI — AI Study Workspace
+
+| | |
+|---|---|
+| **Course** | CSE4104 |
+| **Team** | CSE4104-7E-T05 |
+| **Section** | 7E |
+| **Department** | Department of CSE, Northern University of Business and Technology, Khulna |
+| **Course Instructor** | Md. Riaz Mahmud, Assistant Professor |
+
+EduNexa AI is a full-stack AI learning workspace where university students upload their own study materials (PDFs, DOCX, PPTX, web links, and YouTube lectures) and turn them into flashcards, structured notes, practice quizzes, and source-cited chats.
+
+---
+
+## Key Features
+
+### Student Workspace
+- **My Documents & Background Preparation:** Upload PDFs, DOCX, PPTX, web pages, or YouTube URLs. Documents are extracted, chunked, and automatically prepared in the background with a live progress bar, then usable across all study tools.
+- **AI Flashcards:** Generate active-recall flashcard sets from documents, pasted text, or topics with configurable card count and difficulty (`easy`, `medium`, `hard`), flip study mode, and `new` / `known` / `review` mastery tracking.
+- **Quiz Generator:** Generate multiple-choice quizzes with explanations, hidden answer keys during attempts, instant grading, and attempt history.
+- **Magic Notes:** Create structured `concise` or `detailed` study notes with inline editing and markdown export.
+- **Chat with PDF:** Multi-PDF chat threads with source-grounded answers, clickable page citations, and an integrated source viewer.
+- **Chat with YouTube:** Embedded YouTube player paired with transcript + video description indexing, timestamped answers, summaries, and one-click study material generation.
+- **Dashboard & Progress Analytics:** Live study streak, weekly goal tracking, activity breakdown, study calendar heatmap, and recent activities.
+- **Account, Plans & Payments:** Email/password auth (JWT with token revocation & password reset), profile & preset avatar management, neutral carbon-black dark mode + light mode, daily AI quota tracking, and mobile banking (`bKash`, `Nagad`, `Rocket`, `Upay`) upgrade flow with receipt history.
+
+### Admin Console (`/admin`)
+- Strictly isolated Admin Portal accessible only via `/admin` (separate admin login; additional admins provisioned directly via database).
+- **Overview Analytics:** Real-time student counts (`Free`, `Pro`, `Tester`), daily AI requests, 24h error tracking, sign-ups chart, and per-feature AI usage.
+- **User Management:** Search and filter students by status or plan, inspect 7-day AI usage, switch student plans (`Free` / `Pro` / `Tester`), and suspend/re-activate accounts.
+- **Plans & Payments:** Edit Free/Pro limits and pricing live in PostgreSQL, manage mobile banking receiver numbers, and approve or reject student `TrxID` payment submissions (activating 30-day Pro subscriptions).
+- **Reports:** Usage, user growth, and payments reports with JSON preview and CSV export.
+
+---
+
+## Technology Stack
+
+| Layer | Technologies |
+|-------|--------------|
+| **Frontend** | Next.js 16.5 (App Router, React 19), TypeScript, Mantine UI 9, Tabler Icons, Recharts, Lottie |
+| **Backend** | Node.js 22 (zero-framework HTTP router), `pg`, `zod`, `pdf-parse`, native OOXML DOCX/PPTX & YouTube extractors, `scrypt`, JWT |
+| **Database** | PostgreSQL (Neon), full-text search (`tsvector` + GIN indexes), Shared Knowledge Layer (`document_knowledge`, `knowledge_concepts`, `user_concept_mastery`), `pgvector`-ready |
+| **AI Pipeline** | Shared AI Learning Architecture via OpenRouter API with automatic model fallback, token-budget windowing, single-flight knowledge caching, and source citation validation |
+| **Payments** | Database-backed Free / Pro plans with manual mobile banking (`bKash`, `Nagad`, `Rocket`, `Upay`) verification |
+
+---
+
+## System Architecture
+
+```text
+Student Materials (PDF / DOCX / PPTX / Web / YouTube)
+        │
+        ▼
+Content Extraction & Chunking (page numbers, timestamps, video descriptions)
+        │
+        ▼
+Shared Knowledge Layer (PostgreSQL cache + single-flight lock + extracted concepts)
+        │
+        ├──▶ Flashcards Generator
+        ├──▶ Quiz Generator
+        ├──▶ Magic Notes Generator
+        ├──▶ Chat with PDF (multi-document retrieval + page citations)
+        └──▶ Chat with YouTube (transcript + description retrieval + timestamps)
+```
+
+- Every document is extracted and understood once into the Shared Knowledge Layer, avoiding redundant full-document LLM calls across features.
+- Student and Admin routes enforce JWT verification, `token_version` revocation, and role-based access control.
+
+---
+
+## Quick Start
+
+### Prerequisites
+- **Node.js 22+** and **npm**
+- **PostgreSQL 15+** (local or [Neon](https://neon.tech))
+- An **[OpenRouter](https://openrouter.ai)** API key (for AI generation)
+
+### 1. Backend Setup
+
+```bash
+cd backend
+npm install
+cp .env.example .env
+```
+
+Edit `backend/.env` and set at minimum:
+- `DATABASE_URL` — PostgreSQL connection string (`DATABASE_SSL=true` for Neon/hosted Postgres)
+- `JWT_SECRET` — random string (at least 32 characters)
+- `PAYMENT_WEBHOOK_SECRET` — random string (at least 8 characters)
+- `OPENROUTER_API_KEY` — your OpenRouter key
+
+Apply the schema, seed default plans, and start the API server:
+
+```bash
+npm run db:schema
+npm run db:seed
+npm run dev                   # Runs at http://localhost:4000 (health: /api/health)
+```
+
+### 2. Frontend Setup
+
+```bash
+cd frontend
+npm install
+npm run dev                   # Runs at http://localhost:3000
+```
+
+Set `NEXT_PUBLIC_API_URL=http://localhost:4000` in `frontend/.env.local` if the backend runs on a different host or port.
+
+### 3. Running Tests & Checks
+
+```bash
+# Backend offline unit tests
+cd backend && node --test tests/units.test.js tests/ai-architecture.units.test.js
+
+# Backend full integration tests (requires backend/.env.test pointing to a test DB)
+cd backend && npm test
+
+# Frontend type-check & lint
+cd frontend && npx tsc --noEmit && npm run lint
+```
+
+---
+
+## Team Information
+
+| No. | Name | Student ID | Role |
+|-----|------|-----------|------|
+| 1 | Nayan Kumar Mayra | 11230321373 | Team Leader |
+| 2 | Ishani Roy Chowdhury | 11230321334 | Member |
+| 3 | Mohua Kabir Mumu | 11230321246 | Member |
+
+Team Leader Email: `nayanmayra7878@gmail.com`
+
+---
+
+## Repository Structure
+
+```text
+EduNexa_for_noyon/
+├── README.md
+├── .env.example                 Root example environment variables
+├── .gitignore
+├── CONTRIBUTING.md              Branch, commit, and pull request rules
+├── frontend/                    Next.js 16 + Mantine 9 student & admin web app
+├── backend/                     Node.js 22 REST API, Shared AI pipeline, extractors & tests
+├── database/                    schema.sql, seed.sql, reset.sql, pgvector.sql, rls-policies.sql
+├── postman/                     API collection and environment
+├── design/                      HTML prototype, screens, flow diagrams, design system
+├── documentation/               System Design, AI Workflow, UI Design, User Flow, Progress Reports
+├── docs/
+│   ├── CSE4104-7E-T05_Proposal.pdf
+│   ├── CSE4104-7E-T05_TeamInfo.pdf
+│   ├── ARCHITECTURE.md
+│   ├── API.md
+│   ├── SETUP.md
+│   ├── PROJECT_PLAN.md
+│   ├── srs/                     Software Requirements Specification
+│   └── diagrams/                Use case, ER, architecture, and activity diagrams
+└── prisma/                      Prisma schema reference
+```
+
+---
+
+## Project Documents & Diagrams
+
+| Document | File |
+|----------|------|
+| Project Proposal | [docs/CSE4104-7E-T05_Proposal.pdf](docs/CSE4104-7E-T05_Proposal.pdf) |
+| Team Information Sheet | [docs/CSE4104-7E-T05_TeamInfo.pdf](docs/CSE4104-7E-T05_TeamInfo.pdf) |
+| Software Requirements Specification (SRS) | [docs/srs/CSE4104-7E-T05_SRS.pdf](docs/srs/CSE4104-7E-T05_SRS.pdf) |
+| System Design Document | [documentation/CSE4104-7E-T05_SystemDesign.pdf](documentation/CSE4104-7E-T05_SystemDesign.pdf) |
+| AI Integration Workflow | [documentation/CSE4104-7E-T05_AIWorkflow.pdf](documentation/CSE4104-7E-T05_AIWorkflow.pdf) |
+| UI/UX Design Document | [documentation/CSE4104-7E-T05_UIDesign.pdf](documentation/CSE4104-7E-T05_UIDesign.pdf) |
+| User Flow | [documentation/CSE4104-7E-T05_UserFlow.pdf](documentation/CSE4104-7E-T05_UserFlow.pdf) |
+| Development Plan | [documentation/CSE4104-7E-T05_DevelopmentPlan.pdf](documentation/CSE4104-7E-T05_DevelopmentPlan.pdf) |
+| Backend Progress Report | [documentation/CSE4104-7E-T05_BackendProgress.pdf](documentation/CSE4104-7E-T05_BackendProgress.pdf) |
+| Database Design | [documentation/CSE4104-7E-T05_DatabaseDesign.pdf](documentation/CSE4104-7E-T05_DatabaseDesign.pdf) |
+| Architecture Notes | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| API Reference | [docs/API.md](docs/API.md) |
+| Setup Guide | [docs/SETUP.md](docs/SETUP.md) |
+| Project Plan & Roadmap | [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md) |
+| Postman Collection | [postman/CSE4104-7E-T05_APICollection.json](postman/CSE4104-7E-T05_APICollection.json) |
+| Contribution Rules | [CONTRIBUTING.md](CONTRIBUTING.md) |
+
+<details>
+<summary>Diagrams (docs/diagrams/)</summary>
+
+| Diagram | File |
+|---------|------|
+| Updated Use Case Diagram | [CSE4104-7E-T05_UseCaseDiagram.pdf](docs/diagrams/CSE4104-7E-T05_UseCaseDiagram.pdf) |
+| ER Diagram | [CSE4104-7E-T05_ERDiagram.pdf](docs/diagrams/CSE4104-7E-T05_ERDiagram.pdf) |
+| System Architecture Diagram | [CSE4104-7E-T05_SystemArchitectureDiagram.pdf](docs/diagrams/CSE4104-7E-T05_SystemArchitectureDiagram.pdf) |
+| Architecture Diagram (Week 03) | [CSE4104-7E-T05_ArchitectureDiagram.pdf](docs/diagrams/CSE4104-7E-T05_ArchitectureDiagram.pdf) |
+| Activity Diagrams (All Four) | [CSE4104-7E-T05_ActivityDiagram.pdf](docs/diagrams/CSE4104-7E-T05_ActivityDiagram.pdf) |
+| Activity: User Registration | [CSE4104-7E-T05_User Registration Process.pdf](docs/diagrams/CSE4104-7E-T05_User%20Registration%20Process.pdf) |
+| Activity: Login Process | [CSE4104-7E-T05_Login Process.pdf](docs/diagrams/CSE4104-7E-T05_Login%20Process.pdf) |
+| Activity: Chat with PDF (RAG) | [CSE4104-7E-T05_Chat with PDF (RAG) Workflow.pdf](docs/diagrams/CSE4104-7E-T05_Chat%20with%20PDF%20%28RAG%29%20Workflow.pdf) |
+| Activity: AI Flashcard Generation | [CSE4104-7E-T05_AI Flashcard Generation Workflow.pdf](docs/diagrams/CSE4104-7E-T05_AI%20Flashcard%20Generation%20Workflow.pdf) |
+
+</details>
+
+---
+
+## Project Status
+
+- [x] Project Proposal & SRS
+- [x] System Design, Architecture & UI/UX Design
+- [x] Backend REST API & PostgreSQL Schema
+- [x] Frontend Application (Student Workspace & Admin Console)
+- [x] Shared AI Learning Architecture & Document Extraction Pipeline
+- [x] Account Security, Admin Isolation & Database-Backed Payments
+- [ ] Final Production Deployment
