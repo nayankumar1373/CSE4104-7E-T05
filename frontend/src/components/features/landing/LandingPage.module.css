@@ -1,0 +1,250 @@
+.page {
+  background: #ffffff;
+  min-height: 100dvh;
+  overflow-x: clip;
+
+  @mixin dark {
+    background: #09090b;
+  }
+}
+
+.heroWrap {
+  background: #f2f7fa;
+
+  @mixin dark {
+    background: #09090b;
+  }
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 76px;
+  background: #f2f7fa;
+
+  @media (max-width: 48em) {
+    height: 64px;
+  }
+
+  @mixin dark {
+    background: #09090b;
+  }
+}
+
+.navLink {
+  font-size: 14px;
+  font-weight: 500;
+  color: #475569;
+  padding: 6px 14px;
+  border-radius: 999px;
+  transition: color 120ms ease;
+
+  &:hover {
+    color: #0f172a;
+  }
+
+  @mixin dark {
+    color: #94a3b8;
+
+    &:hover {
+      color: #f1f5f9;
+    }
+  }
+}
+
+.pillOutlineBtn {
+  height: 38px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: transparent;
+  color: #0f172a;
+  font-size: 13.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+
+  @media (max-width: 48em) {
+    height: 34px;
+    padding: 0 12px;
+    font-size: 12.5px;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: #94a3b8;
+  }
+
+  @mixin dark {
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #e2e8f0;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+  }
+}
+
+.pillPrimaryBtn {
+  height: 38px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: #4f46e5;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 120ms ease;
+
+  @media (max-width: 48em) {
+    height: 34px;
+    padding: 0 12px;
+    font-size: 12.5px;
+    gap: 5px;
+  }
+
+  &:hover {
+    background: #4338ca;
+  }
+}
+
+.heroSection {
+  min-height: calc(100dvh - 76px);
+  display: flex;
+  align-items: center;
+
+  @media (max-width: 62em) {
+    min-height: auto;
+    align-items: flex-start;
+  }
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+  width: 100%;
+
+  @media (max-width: 62em) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  min-width: 0;
+
+  @media (max-width: 62em) {
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+  }
+}
+
+.heroTitle {
+  font-family: var(--font-display), var(--mantine-font-family);
+  color: #0f172a;
+  max-width: 100%;
+  word-break: break-word;
+
+  @mixin dark {
+    color: #f8fafc;
+  }
+}
+
+.heroCtaBtn {
+  height: 46px;
+  padding: 0 24px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: #4f46e5;
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 10px 24px -8px rgba(79, 70, 229, 0.45);
+  transition:
+    background-color 130ms ease,
+    transform 130ms ease;
+
+  &:hover {
+    background: #4338ca;
+    transform: translateY(-1px);
+  }
+}
+
+.heroVisualFrame {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 8px;
+  border-radius: 22px;
+  background: transparent;
+  overflow: hidden;
+
+  @media (max-width: 48em) {
+    padding: 4px;
+    border-radius: 18px;
+  }
+}
+
+.heroVisual {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+  mix-blend-mode: multiply;
+
+  @mixin dark {
+    mix-blend-mode: lighten;
+    filter: invert(0.965) hue-rotate(180deg) saturate(1.25) contrast(1.06);
+  }
+}
+
+.toolIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--app-surface-2);
+  border: 1px solid var(--app-border);
+  color: #475569;
+  display: grid;
+  place-items: center;
+
+  @mixin dark {
+    color: #94a3b8;
+  }
+}
+
+.sectionDivider {
+  border-top: 1px solid var(--app-hairline);
+}
+
+.planFeatured {
+  border: 1.5px solid #4f46e5;
+}
+
+.footer {
+  border-top: 1px solid var(--app-hairline);
+  color: var(--mantine-color-dimmed);
+}

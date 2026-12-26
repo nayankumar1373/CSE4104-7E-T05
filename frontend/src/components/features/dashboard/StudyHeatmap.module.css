@@ -1,0 +1,125 @@
+.container {
+  background: #fafafa;
+  border: 1px solid #eaecef;
+  border-radius: 12px;
+  padding: 20px;
+
+  @mixin dark {
+    background: #141416;
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.selectInput {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 12px;
+  height: 30px;
+  min-height: 30px;
+
+  @mixin dark {
+    background: #111113;
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+}
+
+.gridWrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.weekdays {
+  display: grid;
+  grid-template-rows: repeat(7, 12px);
+  gap: 3px;
+  padding-top: 1px;
+  flex-shrink: 0;
+}
+
+.weekdayLabel {
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 11px;
+  line-height: 12px;
+  color: var(--mantine-color-dimmed);
+  text-align: right;
+  user-select: none;
+}
+
+.columns {
+  display: grid;
+  gap: 3px;
+}
+
+.weekCol {
+  display: grid;
+  grid-template-rows: repeat(7, 12px);
+  gap: 3px;
+}
+
+.cell {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  transition: transform 100ms ease;
+
+  &:hover {
+    transform: scale(1.15);
+  }
+}
+
+.lvl0 {
+  background: #ebedf0;
+
+  @mixin dark {
+    background: #1d233d;
+  }
+}
+
+.lvl1 {
+  background: #e0e7ff;
+
+  @mixin dark {
+    background: #272d59;
+  }
+}
+
+.lvl2 {
+  background: #a5b4fc;
+
+  @mixin dark {
+    background: #373f85;
+  }
+}
+
+.lvl3 {
+  background: #6366f1;
+
+  @mixin dark {
+    background: #4f46e5;
+  }
+}
+
+.lvl4 {
+  background: #4f46e5;
+
+  @mixin dark {
+    background: #818cf8;
+  }
+}
+
+.monthsRow {
+  display: grid;
+  gap: 3px;
+  margin-top: 6px;
+}
+
+.monthLabel {
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--mantine-color-dimmed);
+  white-space: nowrap;
+  overflow: visible;
+}

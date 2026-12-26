@@ -1,0 +1,106 @@
+.metricTile {
+  background: #fafafa;
+  border: 1px solid #eaecef;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 12px;
+
+  @mixin dark {
+    background: #141416;
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.metricFooter {
+  min-height: 18px;
+  display: flex;
+  align-items: center;
+}
+
+.chartTile {
+  background: #fafafa;
+  border: 1px solid #eaecef;
+  border-radius: 12px;
+  padding: 20px;
+
+  @mixin dark {
+    background: #141416;
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.metricLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mantine-color-dimmed);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.listRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  margin: 0 -12px;
+  border-radius: 8px;
+  border-bottom: 1px solid var(--app-hairline);
+  transition: background-color 120ms ease;
+
+  &:hover {
+    background: rgba(248, 250, 252, 0.9);
+
+    @mixin dark {
+      background: rgba(255, 255, 255, 0.04);
+    }
+  }
+}
+
+.rowArrow {
+  color: var(--mantine-color-dimmed);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease;
+}
+
+.listRow:hover .rowArrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.keycap {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  color: #334155;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  @mixin dark {
+    background: #141416;
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #cbd5e1;
+    box-shadow: none;
+  }
+}

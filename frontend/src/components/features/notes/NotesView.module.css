@@ -1,0 +1,186 @@
+.countBadge {
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 2px 8px;
+  border-radius: 6px;
+
+  @mixin dark {
+    background: #1c1c1f;
+    color: #94a3b8;
+  }
+}
+
+.newNotePrimary {
+  height: 36px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.noteRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+
+  &:hover {
+    background: #fafafa;
+    border-color: #cbd5e1;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+
+  @mixin dark {
+    background: #141416;
+    border-color: rgba(255, 255, 255, 0.08);
+
+    &:hover {
+      background: #1c1c1f;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+  }
+}
+
+.noteKeycap {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  @mixin dark {
+    background: #111113;
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #cbd5e1;
+  }
+}
+
+.headerBar {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--app-hairline);
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #475569;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 5px 10px;
+  border-radius: 8px;
+  transition: all 120ms ease;
+
+  &:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+  }
+
+  @mixin dark {
+    background: #141416;
+    border-color: rgba(255, 255, 255, 0.08);
+    color: #cbd5e1;
+
+    &:hover {
+      background: #1c1c1f;
+      color: #f1f5f9;
+    }
+  }
+}
+
+.segmentedRoot {
+  background: rgba(226, 232, 240, 0.55);
+  padding: 3px;
+  border-radius: 8px;
+
+  @mixin dark {
+    background: #1c1c1f;
+  }
+}
+
+.segmentedIndicator {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  border-radius: 6px;
+
+  @mixin dark {
+    background: #27272a;
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+}
+
+.segmentedLabel {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #64748b;
+  padding: 5px 8px;
+
+  &[data-active] {
+    color: #0f172a;
+    font-weight: 600;
+
+    @mixin dark {
+      color: #f1f5f9;
+    }
+  }
+}
+
+.processingRow {
+  cursor: default;
+  background: rgba(238, 242, 255, 0.35);
+  border-color: rgba(199, 210, 254, 0.75);
+
+  &:hover {
+    background: rgba(238, 242, 255, 0.35);
+    border-color: rgba(199, 210, 254, 0.75);
+    box-shadow: none;
+  }
+
+  @mixin dark {
+    background: rgba(99, 102, 241, 0.08);
+    border-color: rgba(129, 140, 248, 0.22);
+
+    &:hover {
+      background: rgba(99, 102, 241, 0.08);
+      border-color: rgba(129, 140, 248, 0.22);
+    }
+  }
+}
+
+.processingPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #4f46e5;
+  background: rgba(238, 242, 255, 0.9);
+  border: 1px solid rgba(199, 210, 254, 0.8);
+
+  @mixin dark {
+    color: #a5b4fc;
+    background: rgba(99, 102, 241, 0.16);
+    border-color: rgba(129, 140, 248, 0.3);
+  }
+}

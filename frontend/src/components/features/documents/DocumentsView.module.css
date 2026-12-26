@@ -1,0 +1,442 @@
+.countBadge {
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 2px 8px;
+  border-radius: 6px;
+
+  @mixin dark {
+    background: #1c1c1f;
+    color: #94a3b8;
+  }
+}
+
+.segmentedRoot {
+  background: rgba(241, 245, 249, 0.85);
+  border: 1px solid rgba(226, 232, 240, 0.7);
+  padding: 3px;
+  border-radius: 8px;
+
+  @mixin dark {
+    background: #141416;
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.segmentedIndicator {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  border-radius: 6px;
+
+  @mixin dark {
+    background: #1e2542;
+    border-color: #2e375e;
+  }
+}
+
+.segmentedLabel {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #64748b;
+  padding: 4px 10px;
+
+  &[data-active] {
+    color: #0f172a;
+    font-weight: 600;
+
+    @mixin dark {
+      color: #f1f5f9;
+    }
+  }
+}
+
+.sourcePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  transition:
+    background-color 130ms ease,
+    border-color 130ms ease,
+    transform 130ms ease;
+
+  &:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+  }
+
+  @mixin dark {
+    background: #141416;
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #f1f5f9;
+    box-shadow: none;
+
+    &:hover {
+      background: #1d2440;
+      border-color: #3a4470;
+    }
+  }
+}
+
+.dropBox {
+  background: rgba(248, 250, 252, 0.65);
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 14px;
+  padding: 28px 24px;
+  cursor: pointer;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease;
+
+  &:hover {
+    border-color: #818cf8;
+    background: rgba(238, 242, 255, 0.25);
+  }
+
+  @mixin dark {
+    background: rgba(255, 255, 255, 0.02);
+    border-color: #2c3456;
+
+    &:hover {
+      border-color: #6366f1;
+      background: rgba(79, 70, 229, 0.08);
+    }
+  }
+}
+
+.fileKeycap {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  color: #475569;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  @mixin dark {
+    background: #141416;
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #cbd5e1;
+    box-shadow: none;
+  }
+}
+
+.urlInput {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  height: 36px;
+  min-height: 36px;
+  font-size: 13px;
+
+  @mixin dark {
+    background: #111113;
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+}
+
+.addBtn {
+  height: 36px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.tableHeadRow {
+  border-bottom: 1px solid #e2e8f0;
+
+  @mixin dark {
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.th {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+  padding-top: 8px;
+  padding-bottom: 10px;
+}
+
+.docRow {
+  border-bottom: 1px solid var(--app-hairline);
+  transition: background-color 120ms ease;
+
+  &:hover {
+    background: rgba(248, 250, 252, 0.9);
+
+    @mixin dark {
+      background: rgba(255, 255, 255, 0.03);
+    }
+  }
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.toolLink {
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition:
+    color 120ms ease,
+    background-color 120ms ease;
+
+  &:hover {
+    color: #4f46e5;
+    background: rgba(238, 242, 255, 0.7);
+  }
+
+  @mixin dark {
+    color: #94a3b8;
+
+    &:hover {
+      color: #a5b4fc;
+      background: rgba(79, 70, 229, 0.16);
+    }
+  }
+}
+
+.retryBtn {
+  font-size: 12px;
+  font-weight: 500;
+  color: #0f172a;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 4px 10px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: background-color 120ms ease;
+
+  &:hover {
+    background: #f8fafc;
+  }
+
+  @mixin dark {
+    color: #f1f5f9;
+    background: #141416;
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+}
+
+.deleteBtn {
+  color: #94a3b8;
+  opacity: 0.4;
+  transition:
+    opacity 120ms ease,
+    color 120ms ease;
+
+  &:hover {
+    color: #dc2626;
+  }
+}
+
+.docRow:hover .deleteBtn {
+  opacity: 1;
+}
+
+.processingRow {
+  background: rgba(238, 242, 255, 0.32);
+
+  @mixin dark {
+    background: rgba(99, 102, 241, 0.06);
+  }
+}
+
+.processingPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #4f46e5;
+  background: rgba(238, 242, 255, 0.9);
+  border: 1px solid rgba(199, 210, 254, 0.8);
+
+  @mixin dark {
+    color: #a5b4fc;
+    background: rgba(99, 102, 241, 0.14);
+    border-color: rgba(129, 140, 248, 0.28);
+  }
+}
+
+.fileKeycapBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  color: #475569;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition:
+    border-color 130ms ease,
+    background-color 130ms ease,
+    color 130ms ease;
+
+  &:hover {
+    border-color: #818cf8;
+    background: #eef2ff;
+    color: #4f46e5;
+  }
+
+  @mixin dark {
+    background: #141416;
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #cbd5e1;
+    box-shadow: none;
+
+    &:hover {
+      border-color: rgba(129, 140, 248, 0.55);
+      background: #1c1c1f;
+      color: #fafafa;
+    }
+  }
+}
+
+.suggestGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.suggestCard {
+  width: 100%;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 130ms ease,
+    border-color 130ms ease,
+    transform 130ms ease;
+
+  &:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    transform: translateY(-1px);
+  }
+
+  @mixin dark {
+    background: #141416;
+    border-color: rgba(255, 255, 255, 0.08);
+
+    &:hover {
+      background: #1c1c1f;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+  }
+}
+
+.suggestIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #f1f5f9;
+  color: #475569;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  @mixin dark {
+    background: #1c1c1f;
+    color: #a1a1aa;
+  }
+}
+
+.createdTick {
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #10b981;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-family: var(--mantine-font-family-monospace);
+  flex-shrink: 0;
+
+  @mixin dark {
+    background: rgba(16, 185, 129, 0.16);
+    color: #34d399;
+  }
+}
+
+.createdSectionLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+
+  @mixin dark {
+    color: #71717a;
+  }
+}
+
+.createdItemRow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+
+  &:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+  }
+
+  @mixin dark {
+    background: #141416;
+    border-color: rgba(255, 255, 255, 0.08);
+
+    &:hover {
+      background: #1c1c1f;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+  }
+}

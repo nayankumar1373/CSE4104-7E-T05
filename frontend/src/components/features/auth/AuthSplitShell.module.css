@@ -1,0 +1,56 @@
+.root {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1fr;
+  background: var(--app-surface);
+
+  @media (min-width: $mantine-breakpoint-md) {
+    grid-template-columns: minmax(380px, 46%) 1fr;
+  }
+}
+
+.aside {
+  display: none;
+  background: #111113;
+  color: #ffffff;
+  padding: 36px 48px;
+  border-right: 1px solid #232859;
+  flex-direction: column;
+  justify-content: space-between;
+
+  @mixin dark {
+    background: #0b0e22;
+    border-right-color: var(--app-border);
+  }
+
+  @media (min-width: $mantine-breakpoint-md) {
+    display: flex;
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--app-surface);
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 28px;
+}
+
+.formWrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 28px 48px;
+}
+
+.formInner {
+  width: 100%;
+  max-width: 420px;
+}

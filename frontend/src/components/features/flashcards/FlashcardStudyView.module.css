@@ -1,0 +1,351 @@
+.headerBar {
+  padding-bottom: 18px;
+  border-bottom: 1px solid #f1f5f9;
+
+  @mixin dark {
+    border-bottom-color: #1f2542;
+  }
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+  transition: color 120ms ease;
+
+  &:hover {
+    color: #0f172a;
+
+    @mixin dark {
+      color: #f1f5f9;
+    }
+  }
+}
+
+.keycapBtn {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 12.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+
+  &:hover {
+    background: #f8fafc;
+    color: #0f172a;
+  }
+
+  @mixin dark {
+    background: #141416;
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #cbd5e1;
+    box-shadow: none;
+
+    &:hover {
+      background: #1d2440;
+      color: #f1f5f9;
+    }
+  }
+}
+
+.splitLayout {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 520px;
+
+  @media (min-width: $mantine-breakpoint-lg) {
+    grid-template-columns: 68fr 32fr;
+  }
+}
+
+.mainStage {
+  padding: 24px 0 8px;
+
+  @media (min-width: $mantine-breakpoint-lg) {
+    padding: 28px 32px 12px 0;
+  }
+}
+
+.deckRail {
+  background: #fafafa;
+  border-top: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 24px;
+  min-width: 0;
+  overflow: hidden;
+
+  @media (min-width: $mantine-breakpoint-lg) {
+    margin-top: 0;
+    border-top: none;
+    border-left: 1px solid #e2e8f0;
+    border-radius: 0 12px 12px 0;
+    padding: 24px 20px;
+  }
+
+  @mixin dark {
+    background: #14182b;
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.scene {
+  perspective: 1200px;
+  width: 100%;
+}
+
+.card3d {
+  position: relative;
+  width: 100%;
+  min-height: 300px;
+  transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+  user-select: none;
+  border-radius: 16px;
+}
+
+.card3d[data-flipped] {
+  transform: rotateY(180deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.06);
+  transition: border-color 140ms ease;
+
+  &:hover {
+    border-color: rgba(129, 140, 248, 0.8);
+  }
+
+  @mixin dark {
+    background: #141416;
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.3);
+
+    &:hover {
+      border-color: #6366f1;
+    }
+  }
+}
+
+.back {
+  transform: rotateY(180deg);
+  border-color: rgba(79, 70, 229, 0.45);
+}
+
+.diffBadge {
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 11px;
+  font-weight: 500;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 2px 8px;
+  border-radius: 6px;
+  text-transform: capitalize;
+
+  @mixin dark {
+    background: #1e2542;
+    color: #94a3b8;
+  }
+}
+
+.spaceKey {
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 10.5px;
+  color: #64748b;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  padding: 1px 6px;
+
+  @mixin dark {
+    background: #1e2542;
+    border-color: #2e375e;
+    color: #94a3b8;
+  }
+}
+
+.navBtn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    opacity 120ms ease;
+
+  &:hover:not(:disabled) {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  @mixin dark {
+    background: #141416;
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #cbd5e1;
+    box-shadow: none;
+
+    &:hover:not(:disabled) {
+      background: #1d2440;
+    }
+  }
+}
+
+.reviewBtn {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+
+  &:hover {
+    border-color: #fda4af;
+    background: rgba(255, 241, 242, 0.55);
+  }
+
+  &[data-selected] {
+    border-color: #f43f5e;
+    background: rgba(255, 241, 242, 0.7);
+  }
+
+  @mixin dark {
+    background: #141416;
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #e2e8f0;
+    box-shadow: none;
+
+    &:hover {
+      border-color: #e11d48;
+      background: rgba(244, 63, 94, 0.12);
+    }
+  }
+}
+
+.knowBtn {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: #4f46e5;
+  border: 1px solid #4f46e5;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: background-color 120ms ease;
+
+  &:hover {
+    background: #4338ca;
+    border-color: #4338ca;
+  }
+}
+
+.cardRow {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #475569;
+  font-size: 12.5px;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+
+  &:hover {
+    background: rgba(226, 232, 240, 0.45);
+    color: #0f172a;
+
+    @mixin dark {
+      background: rgba(255, 255, 255, 0.04);
+      color: #f1f5f9;
+    }
+  }
+
+  &[data-active] {
+    background: #ffffff;
+    border-color: rgba(226, 232, 240, 0.9);
+    color: #0f172a;
+    font-weight: 500;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+
+    @mixin dark {
+      background: #1c223b;
+      border-color: #2e375e;
+      color: #f1f5f9;
+      box-shadow: none;
+    }
+  }
+}
+
+.unseenRing {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid #cbd5e1;
+  flex-shrink: 0;
+
+  @mixin dark {
+    border-color: #475569;
+  }
+}
+
+.roseDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f43f5e;
+  flex-shrink: 0;
+}
