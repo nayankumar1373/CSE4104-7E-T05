@@ -1,81 +1,69 @@
-# EduNexa AI — AI Study Workspace
+# EduNexa AI
 
-| | |
-|---|---|
-| **Course** | CSE4104 |
-| **Team** | CSE4104-7E-T05 |
-| **Section** | 7E |
-| **Department** | Department of CSE, Northern University of Business and Technology, Khulna |
-| **Course Instructor** | Md. Riaz Mahmud, Assistant Professor |
+EduNexa AI is a full-stack study workspace for university students. Students upload their own materials (PDF, DOCX, PPTX, web pages and YouTube lectures) and use them to create flashcards, notes and quizzes, or to ask questions and get answers with source citations.
 
-EduNexa AI is a full-stack AI learning workspace where university students upload their own study materials (PDFs, DOCX, PPTX, web links, and YouTube lectures) and turn them into flashcards, structured notes, practice quizzes, and source-cited chats.
+- Course: CSE4104
+- Team: CSE4104-7E-T05 (Section 7E)
+- Department: Computer Science and Engineering, Northern University of Business and Technology, Khulna
+- Course Instructor: Md. Riaz Mahmud, Assistant Professor
 
----
-
-## Key Features
+## Features
 
 ### Student Workspace
-- **My Documents & Background Preparation:** Upload PDFs, DOCX, PPTX, web pages, or YouTube URLs. Documents are extracted, chunked, and automatically prepared in the background with a live progress bar, then usable across all study tools.
-- **AI Flashcards:** Generate active-recall flashcard sets from documents, pasted text, or topics with configurable card count and difficulty (`easy`, `medium`, `hard`), flip study mode, and `new` / `known` / `review` mastery tracking.
-- **Quiz Generator:** Generate multiple-choice quizzes with explanations, hidden answer keys during attempts, instant grading, and attempt history.
-- **Magic Notes:** Create structured `concise` or `detailed` study notes with inline editing and markdown export.
-- **Chat with PDF:** Multi-PDF chat threads with source-grounded answers, clickable page citations, and an integrated source viewer.
-- **Chat with YouTube:** Embedded YouTube player paired with transcript + video description indexing, timestamped answers, summaries, and one-click study material generation.
-- **Dashboard & Progress Analytics:** Live study streak, weekly goal tracking, activity breakdown, study calendar heatmap, and recent activities.
-- **Account, Plans & Payments:** Email/password auth (JWT with token revocation & password reset), profile & preset avatar management, neutral carbon-black dark mode + light mode, daily AI quota tracking, and mobile banking (`bKash`, `Nagad`, `Rocket`, `Upay`) upgrade flow with receipt history.
 
-### Admin Console (`/admin`)
-- Strictly isolated Admin Portal accessible only via `/admin` (separate admin login; additional admins provisioned directly via database).
-- **Overview Analytics:** Real-time student counts (`Free`, `Pro`, `Tester`), daily AI requests, 24h error tracking, sign-ups chart, and per-feature AI usage.
-- **User Management:** Search and filter students by status or plan, inspect 7-day AI usage, switch student plans (`Free` / `Pro` / `Tester`), and suspend/re-activate accounts.
-- **Plans & Payments:** Edit Free/Pro limits and pricing live in PostgreSQL, manage mobile banking receiver numbers, and approve or reject student `TrxID` payment submissions (activating 30-day Pro subscriptions).
-- **Reports:** Usage, user growth, and payments reports with JSON preview and CSV export.
+- **Documents:** Upload files, web pages or YouTube URLs. Content is processed in the background with a progress bar and can then be used in every study tool.
+- **Flashcards:** Generate sets from documents, pasted text or topics, with adjustable card count and difficulty. Cards can be marked as new, known or for review.
+- **Quizzes:** Multiple-choice quizzes with instant grading, explanations and attempt history. Answer keys stay hidden during an attempt.
+- **Notes:** Create concise or detailed notes, edit them in place and export them as Markdown.
+- **Chat with PDF:** Ask questions across multiple PDFs. Answers include clickable page citations and a built-in source viewer.
+- **Chat with YouTube:** Watch the video alongside the chat, get timestamped answers and summaries, and generate study material from it.
+- **Dashboard:** Study streak, weekly goals, activity breakdown, calendar heatmap and recent activity.
+- **Account and Billing:** Email and password sign-in, password reset, profile settings, light and dark themes, daily AI quota, and Pro upgrades through mobile banking with receipt history.
 
----
+### Admin Console
+
+The admin console is available at `/admin` and has its own login. Additional admins are added directly in the database.
+
+- **Overview:** Student counts by plan, daily AI requests, errors from the last 24 hours, sign-up trends and usage by feature.
+- **Users:** Search and filter students, view 7-day AI usage, change plans (Free, Pro or Tester) and suspend or reactivate accounts.
+- **Plans and Payments:** Edit plan limits and pricing, manage receiver numbers, and approve or reject transaction ID (TrxID) submissions. Approval activates Pro for 30 days.
+- **Reports:** Usage, user growth and payment reports with JSON preview and CSV export.
 
 ## Technology Stack
 
 | Layer | Technologies |
-|-------|--------------|
-| **Frontend** | Next.js 16.5 (App Router, React 19), TypeScript, Mantine UI 9, Tabler Icons, Recharts, Lottie |
-| **Backend** | Node.js 22 (zero-framework HTTP router), `pg`, `zod`, `pdf-parse`, native OOXML DOCX/PPTX & YouTube extractors, `scrypt`, JWT |
-| **Database** | PostgreSQL (Neon), full-text search (`tsvector` + GIN indexes), Shared Knowledge Layer (`document_knowledge`, `knowledge_concepts`, `user_concept_mastery`), `pgvector`-ready |
-| **AI Pipeline** | Shared AI Learning Architecture via OpenRouter API with automatic model fallback, token-budget windowing, single-flight knowledge caching, and source citation validation |
-| **Payments** | Database-backed Free / Pro plans with manual mobile banking (`bKash`, `Nagad`, `Rocket`, `Upay`) verification |
+|---|---|
+| Frontend | Next.js 16.5 (App Router), React 19, TypeScript, Mantine UI 9, Tabler Icons, Recharts, Lottie |
+| Backend | Node.js 22 (custom HTTP router, no framework), pg, zod, pdf-parse, native DOCX/PPTX and YouTube extractors, scrypt, JWT |
+| Database | PostgreSQL (Neon), full-text search with GIN indexes, pgvector-ready |
+| AI | OpenRouter API with automatic model fallback |
+| Payments | Manual mobile banking verification (bKash, Nagad, Rocket, Upay) |
 
----
-
-## System Architecture
+## Architecture
 
 ```text
-Student Materials (PDF / DOCX / PPTX / Web / YouTube)
-        │
-        ▼
-Content Extraction & Chunking (page numbers, timestamps, video descriptions)
-        │
-        ▼
-Shared Knowledge Layer (PostgreSQL cache + single-flight lock + extracted concepts)
-        │
-        ├──▶ Flashcards Generator
-        ├──▶ Quiz Generator
-        ├──▶ Magic Notes Generator
-        ├──▶ Chat with PDF (multi-document retrieval + page citations)
-        └──▶ Chat with YouTube (transcript + description retrieval + timestamps)
+Study materials (PDF, DOCX, PPTX, web, YouTube)
+                      |
+        Content extraction and chunking
+                      |
+           Shared Knowledge Layer
+                      |
+   Flashcards, Quizzes, Notes, PDF and YouTube Chat
 ```
 
-- Every document is extracted and understood once into the Shared Knowledge Layer, avoiding redundant full-document LLM calls across features.
-- Student and Admin routes enforce JWT verification, `token_version` revocation, and role-based access control.
+Each document is processed once and stored in the Shared Knowledge Layer, so features do not send the full document to the model again. The layer uses a PostgreSQL cache, a single-flight lock, token budgeting and citation validation.
 
----
+Student and admin routes are protected by JWT verification, token revocation and role-based access control.
 
-## Quick Start
+## Getting Started
 
 ### Prerequisites
-- **Node.js 22+** and **npm**
-- **PostgreSQL 15+** (local or [Neon](https://neon.tech))
-- An **[OpenRouter](https://openrouter.ai)** API key (for AI generation)
 
-### 1. Backend Setup
+- Node.js 22 or later, with npm
+- PostgreSQL 15 or later, local or hosted on [Neon](https://neon.tech)
+- An [OpenRouter](https://openrouter.ai) API key
+
+### Backend
 
 ```bash
 cd backend
@@ -83,86 +71,68 @@ npm install
 cp .env.example .env
 ```
 
-Edit `backend/.env` and set at minimum:
-- `DATABASE_URL` — PostgreSQL connection string (`DATABASE_SSL=true` for Neon/hosted Postgres)
-- `JWT_SECRET` — random string (at least 32 characters)
-- `PAYMENT_WEBHOOK_SECRET` — random string (at least 8 characters)
-- `OPENROUTER_API_KEY` — your OpenRouter key
+Set the following variables in `backend/.env`:
 
-Apply the schema, seed default plans, and start the API server:
+| Variable | Description |
+|---|---|
+| `DATABASE_URL` | PostgreSQL connection string |
+| `DATABASE_SSL` | Set to `true` for Neon or other hosted databases |
+| `JWT_SECRET` | Random string, at least 32 characters |
+| `PAYMENT_WEBHOOK_SECRET` | Random string, at least 8 characters |
+| `OPENROUTER_API_KEY` | Your OpenRouter key |
+
+Then set up the database and start the server:
 
 ```bash
 npm run db:schema
 npm run db:seed
-npm run dev                   # Runs at http://localhost:4000 (health: /api/health)
+npm run dev
 ```
 
-### 2. Frontend Setup
+The API runs at `http://localhost:4000`. The health check is at `/api/health`.
+
+### Frontend
 
 ```bash
 cd frontend
 npm install
-npm run dev                   # Runs at http://localhost:3000
+npm run dev
 ```
 
-Set `NEXT_PUBLIC_API_URL=http://localhost:4000` in `frontend/.env.local` if the backend runs on a different host or port.
+The app runs at `http://localhost:3000`. If the backend uses a different host or port, set `NEXT_PUBLIC_API_URL` in `frontend/.env.local`.
 
-### 3. Running Tests & Checks
+### Testing
+
+Run each command from the repository root.
 
 ```bash
-# Backend offline unit tests
-cd backend && node --test tests/units.test.js tests/ai-architecture.units.test.js
+# Backend unit tests (offline)
+(cd backend && node --test tests/units.test.js tests/ai-architecture.units.test.js)
 
-# Backend full integration tests (requires backend/.env.test pointing to a test DB)
-cd backend && npm test
+# Backend integration tests (needs backend/.env.test with a test database)
+(cd backend && npm test)
 
-# Frontend type-check & lint
-cd frontend && npx tsc --noEmit && npm run lint
+# Frontend type check and lint
+(cd frontend && npx tsc --noEmit && npm run lint)
 ```
-
----
-
-## Team Information
-
-| No. | Name | Student ID | Role |
-|-----|------|-----------|------|
-| 1 | Nayan Kumar Mayra | 11230321373 | Team Leader |
-| 2 | Ishani Roy Chowdhury | 11230321334 | Member |
-| 3 | Mohua Kabir Mumu | 11230321246 | Member |
-
-Team Leader Email: `nayanmayra7878@gmail.com`
-
----
 
 ## Repository Structure
 
 ```text
-EduNexa_for_noyon/
-├── README.md
-├── .env.example                 Root example environment variables
-├── .gitignore
-├── CONTRIBUTING.md              Branch, commit, and pull request rules
-├── frontend/                    Next.js 16 + Mantine 9 student & admin web app
-├── backend/                     Node.js 22 REST API, Shared AI pipeline, extractors & tests
-├── database/                    schema.sql, seed.sql, reset.sql, pgvector.sql, rls-policies.sql
-├── postman/                     API collection and environment
-├── design/                      HTML prototype, screens, flow diagrams, design system
-├── documentation/               System Design, AI Workflow, UI Design, User Flow, Progress Reports
-├── docs/
-│   ├── CSE4104-7E-T05_Proposal.pdf
-│   ├── CSE4104-7E-T05_TeamInfo.pdf
-│   ├── ARCHITECTURE.md
-│   ├── API.md
-│   ├── SETUP.md
-│   ├── PROJECT_PLAN.md
-│   ├── srs/                     Software Requirements Specification
-│   └── diagrams/                Use case, ER, architecture, and activity diagrams
-└── prisma/                      Prisma schema reference
+.
+├── frontend/         Next.js web app (student and admin)
+├── backend/          REST API, AI pipeline, extractors and tests
+├── database/         Schema, seed, reset, pgvector and RLS scripts
+├── postman/          API collection and environment
+├── design/           HTML prototype, screens, flows and design system
+├── documentation/    Design documents and progress reports
+├── docs/             Proposal, SRS, diagrams, API and setup guides
+├── prisma/           Prisma schema reference
+├── .env.example      Example environment variables
+└── CONTRIBUTING.md   Branch, commit and pull request rules
 ```
 
----
-
-## Project Documents & Diagrams
+## Documentation
 
 | Document | File |
 |----------|------|
@@ -183,8 +153,7 @@ EduNexa_for_noyon/
 | Postman Collection | [postman/CSE4104-7E-T05_APICollection.json](postman/CSE4104-7E-T05_APICollection.json) |
 | Contribution Rules | [CONTRIBUTING.md](CONTRIBUTING.md) |
 
-<details>
-<summary>Diagrams (docs/diagrams/)</summary>
+### Diagrams
 
 | Diagram | File |
 |---------|------|
@@ -198,16 +167,27 @@ EduNexa_for_noyon/
 | Activity: Chat with PDF (RAG) | [CSE4104-7E-T05_Chat with PDF (RAG) Workflow.pdf](docs/diagrams/CSE4104-7E-T05_Chat%20with%20PDF%20%28RAG%29%20Workflow.pdf) |
 | Activity: AI Flashcard Generation | [CSE4104-7E-T05_AI Flashcard Generation Workflow.pdf](docs/diagrams/CSE4104-7E-T05_AI%20Flashcard%20Generation%20Workflow.pdf) |
 
-</details>
-
----
-
 ## Project Status
 
-- [x] Project Proposal & SRS
-- [x] System Design, Architecture & UI/UX Design
-- [x] Backend REST API & PostgreSQL Schema
-- [x] Frontend Application (Student Workspace & Admin Console)
-- [x] Shared AI Learning Architecture & Document Extraction Pipeline
-- [x] Account Security, Admin Isolation & Database-Backed Payments
-- [ ] Final Production Deployment
+Completed:
+
+- Project proposal and SRS
+- System design, architecture and UI/UX design
+- Backend REST API and database schema
+- Student workspace and admin console
+- Shared AI architecture and document extraction pipeline
+- Account security, admin isolation and payments
+
+Remaining:
+
+- Final production deployment
+
+## Team
+
+| Name | Student ID | Role |
+|---|---|---|
+| Nayan Kumar Mayra | 11230321373 | Team Leader |
+| Ishani Roy Chowdhury | 11230321334 | Member |
+| Mohua Kabir Mumu | 11230321246 | Member |
+
+Contact: nayanmayra7878@gmail.com
